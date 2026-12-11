@@ -49,6 +49,18 @@ SaCategoryPrefixColorMap >> labelColorAt: aSaCodeNode [
 ]
 
 { #category : 'initialization' }
+SaCategoryPrefixColorMap >> mapPackagesPrefix: aString from: aColor [
+
+	| packageNames |
+	packageNames :=
+		(PackageOrganizer default packages
+			collect: [ :eachPackage | eachPackage name ]
+			thenSelect: [ :eachName | eachName beginsWith: aString ]) asSortedCollection.
+
+	self mapPrefixes: packageNames from: aColor
+]
+
+{ #category : 'initialization' }
 SaCategoryPrefixColorMap >> mapPrefixes: aCollectionOfStrings from: aColor [
 
 	| anotherColor minHueIncrement |
